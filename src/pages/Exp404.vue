@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!loading">
+  <div v-if="!pageLoading">
     <div>404 Not Found</div>
     <div>path: {{ $route.path }}</div>
   </div>
@@ -14,22 +14,17 @@
   import { useLoadingStore, storeToRefs } from '@/store';
   import { watch } from 'vue';
 
-  const props = defineProps({
-    loading: Boolean,
-  });
   const route = useRoute();
+  const router = useRouter();
 
   const { pageLoading } = storeToRefs(useLoadingStore());
 
-  const router = useRouter();
-  if (props.loading) {
-    if (!pageLoading.value) {
-      router.push(route.fullPath);
-    } else {
-      watch(pageLoading, () => {
+  if (pageLoading.value) {
+    watch(pageLoading, (loading) => {
+      if (!loading) {
         router.push(route.fullPath);
-      });
-    }
+      }
+    });
     configPage(route, { title: 'loading' });
     configPage(route, { title: undefined });
   }

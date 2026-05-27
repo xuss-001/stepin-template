@@ -50,15 +50,15 @@
       const { account } = response;
       user.name = account.username;
     })
-    .catch(() => {
-      // 接口失败时不中断应用渲染，登录态由守卫控制
+    .catch((e) => {
+      console.warn('[App] profile request failed:', e);
     });
 
   const showSetting = ref(false);
   const router = useRouter();
 
-  useMenuStore().getMenuList().catch(() => {
-    // 菜单接口失败时不中断应用渲染
+  useMenuStore().getMenuList().catch((e) => {
+    console.warn('[App] getMenuList request failed:', e);
   });
 
   const { navigation, useTabs, theme, contentClass } = storeToRefs(useSettingStore());

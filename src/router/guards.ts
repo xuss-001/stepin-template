@@ -42,10 +42,6 @@ const ForbiddenGuard: NaviGuard = {
   },
 };
 
-const NotFoundGuard: NaviGuard = {
-  before() {},
-};
-
 const tabsViewScroll: Record<string, number> = {};
 const layoutScroll: Record<string, number> = {};
 const ScrollGuard: NaviGuard = {
@@ -74,6 +70,6 @@ const ScrollGuard: NaviGuard = {
 };
 
 export default {
-  before: [ScrollGuard.before, ProgressGuard.before, ForbiddenGuard.before, loginGuard, NotFoundGuard.before],
+  before: [ScrollGuard.before, ProgressGuard.before, ForbiddenGuard.before, loginGuard],
   after: [ProgressGuard.after, ScrollGuard.after],
 };

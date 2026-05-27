@@ -220,7 +220,6 @@ export function replaceRoutes(routes: RouteOption[], ignoreLocalRoutes: boolean)
   for (let i = 0; i < router.options.routes.length; i++) {
     const route = router.options.routes[i];
     if (ignoreLocalRoutes || flatLocalRoutes.findIndex((r) => r.name === route.name) < 0) {
-      console.log('移出路由', ignoreLocalRoutes, route);
       router.removeRoute(route.name);
     }
   }
