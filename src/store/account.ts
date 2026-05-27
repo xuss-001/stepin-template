@@ -26,7 +26,8 @@ export const useAccountStore = defineStore('account', {
       account: {} as Account,
       permissions: [] as string[],
       role: '',
-      logged: true,
+      // 有有效 cookie 时认为用户已登录，等待 profile 接口校验
+      logged: http.checkAuthorization(),
     };
   },
   actions: {
@@ -38,6 +39,7 @@ export const useAccountStore = defineStore('account', {
             this.logged = true;
             http.setAuthorization(`Bearer ${response.data.token}`, new Date(response.data.expires));
             await useMenuStore().getMenuList();
+            await this.profile();
             return response.data;
           } else {
             return Promise.reject(response);
@@ -48,6 +50,11 @@ export const useAccountStore = defineStore('account', {
       return new Promise<boolean>((resolve) => {
         localStorage.removeItem('stepin-menu');
         http.removeAuthorization();
+        const { setAuthorities } = useAuthStore();
+        setAuthorities([]);
+        this.account = {} as Account;
+        this.permissions = [];
+        this.role = '';
         this.logged = false;
         resolve(true);
       });
@@ -65,6 +72,7 @@ export const useAccountStore = defineStore('account', {
             this.permissions = permissions;
             this.role = role;
             setAuthorities(permissions);
+            this.logged = true;
             return response.data;
           } else {
             return Promise.reject(response);

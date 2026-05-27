@@ -45,16 +45,21 @@
   const { logout, profile } = useAccountStore();
 
   // 获取个人信息
-  profile().then((response) => {
-    const { account } = response;
-    user.name = account.username;
-    // user.avatar = account.avatar;
-  });
+  profile()
+    .then((response) => {
+      const { account } = response;
+      user.name = account.username;
+    })
+    .catch(() => {
+      // 接口失败时不中断应用渲染，登录态由守卫控制
+    });
 
   const showSetting = ref(false);
   const router = useRouter();
 
-  useMenuStore().getMenuList();
+  useMenuStore().getMenuList().catch(() => {
+    // 菜单接口失败时不中断应用渲染
+  });
 
   const { navigation, useTabs, theme, contentClass } = storeToRefs(useSettingStore());
   const themeConfig = computed(() => themeList.find((item) => item.key === theme.value)?.config ?? {});

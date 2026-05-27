@@ -43,7 +43,10 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/403',
     name: '403',
-    props: true,
+    props: (route) => ({
+      permission: route.query.permission as string,
+      path: route.query.path as string,
+    }),
     meta: {
       renderMenu: false,
     },
